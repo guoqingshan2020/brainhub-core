@@ -1,0 +1,163 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BrainHub Knowledge Card v0.1",
+  "type": "object",
+  "required": [
+    "id",
+    "title",
+    "type",
+    "status",
+    "knowledge_origin",
+    "topics",
+    "created",
+    "updated",
+    "version"
+  ],
+  "properties": {
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "created": {
+      "type": "string",
+      "format": "date"
+    },
+    "updated": {
+      "type": "string",
+      "format": "date"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^KNO-[0-9]{4}-[0-9]{6}$"
+    },
+    "type": {
+      "enum": [
+        "K01",
+        "K02",
+        "K03",
+        "K04",
+        "K05",
+        "K06",
+        "K07",
+        "K08",
+        "K09",
+        "K10"
+      ]
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "review_pending",
+        "rejected",
+        "needs_revision",
+        "verified",
+        "published",
+        "contested",
+        "deprecated",
+        "archived"
+      ]
+    },
+    "knowledge_origin": {
+      "enum": [
+        "source_original",
+        "source_paraphrase",
+        "ai_synthesis",
+        "ai_inference",
+        "personal_experience",
+        "human_analysis"
+      ]
+    },
+    "source_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^SRC-[0-9]{4}-[0-9]{6}$"
+      },
+      "uniqueItems": true
+    },
+    "source_locator": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": true
+    },
+    "trigger": {
+      "type": "string",
+      "minLength": 1
+    },
+    "topics": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "knowledge_origin": {
+            "enum": [
+              "source_original",
+              "source_paraphrase",
+              "ai_synthesis"
+            ]
+          }
+        },
+        "required": [
+          "knowledge_origin"
+        ]
+      },
+      "then": {
+        "required": [
+          "source_ids",
+          "source_locator"
+        ],
+        "properties": {
+          "source_ids": {
+            "minItems": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "enum": [
+              "K03",
+              "K04"
+            ]
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "required": [
+          "trigger"
+        ]
+      }
+    }
+  ],
+  "additionalProperties": true
+}

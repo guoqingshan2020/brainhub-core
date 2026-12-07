@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BrainHub Skill v0.1",
+  "type": "object",
+  "required": [
+    "id",
+    "title",
+    "status",
+    "trigger",
+    "knowledge_cards",
+    "version"
+  ],
+  "properties": {
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "created": {
+      "type": "string",
+      "format": "date"
+    },
+    "updated": {
+      "type": "string",
+      "format": "date"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^SKL-[0-9]{4}-[0-9]{6}$"
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "review_pending",
+        "rejected",
+        "needs_revision",
+        "verified",
+        "published",
+        "contested",
+        "deprecated",
+        "archived"
+      ]
+    },
+    "trigger": {
+      "type": "string",
+      "minLength": 1
+    },
+    "knowledge_cards": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^KNO-[0-9]{4}-[0-9]{6}$"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    }
+  },
+  "additionalProperties": true
+}

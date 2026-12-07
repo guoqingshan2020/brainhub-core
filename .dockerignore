@@ -1,0 +1,13 @@
+# Minimal build context: do not send Git, secrets, local data or documents to Docker.
+**
+!pyproject.toml
+!README.md
+!src/
+!src/**
+**/__pycache__/
+**/*.pyc
+**/*.egg-info/
+.env
+.env.*
+*.pem
+*.key

@@ -1,0 +1,20 @@
+{
+  "title": "替换为真实知识标题",
+  "type": "K03",
+  "knowledge_origin": "source_paraphrase",
+  "trigger": "填写具体触发场景",
+  "definition": "填写基于资料的一句话定义",
+  "principle": "填写来源给出的理由，不补写作者观点",
+  "steps": "1. 填写有来源支持的步骤。\n2. 填写后续步骤。",
+  "example": "填写资料中的案例或明确标记个人示例",
+  "boundary": "填写适用边界、前提和停止条件",
+  "topics": [],
+  "tags": [],
+  "evidence": [
+    {
+      "source_id": "SRC-YYYY-NNNNNN",
+      "chunk_id": "从 source-chunks 复制真实 Chunk ID",
+      "quote": "从合法资料中填写能精确定位的必要短片段"
+    }
+  ]
+}

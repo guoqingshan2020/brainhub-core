@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BrainHub Evidence v0.1",
+  "type": "object",
+  "required": [
+    "id",
+    "title",
+    "source_id",
+    "source_locator",
+    "evidence_type"
+  ],
+  "properties": {
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "created": {
+      "type": "string",
+      "format": "date"
+    },
+    "updated": {
+      "type": "string",
+      "format": "date"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^EVD-[0-9]{4}-[0-9]{6}$"
+    },
+    "source_id": {
+      "type": "string",
+      "pattern": "^SRC-[0-9]{4}-[0-9]{6}$"
+    },
+    "source_locator": {
+      "type": "object",
+      "minProperties": 1
+    },
+    "evidence_type": {
+      "enum": [
+        "direct_quote",
+        "paraphrase_support",
+        "model_inference"
+      ]
+    }
+  },
+  "additionalProperties": true
+}

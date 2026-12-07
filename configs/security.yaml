@@ -1,0 +1,12 @@
+# 配置契约；不是已实现的访问控制。
+network:
+  external_uploads: false
+mcp:
+  read_only: true
+  write_tools_enabled: false
+review:
+  human_approval_required: true
+  overwrite_published: false
+logging:
+  include_document_content: false
+  include_secrets: false

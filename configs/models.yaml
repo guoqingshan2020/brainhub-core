@@ -1,0 +1,7 @@
+# 仅为未来网关的配置契约，本次没有任何模型请求。
+gateway:
+  enabled: false
+  local_only: true
+  allow_cloud: false
+  log_prompt_content: false
+  providers: []

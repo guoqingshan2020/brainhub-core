@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BrainHub Source v0.1",
+  "type": "object",
+  "required": [
+    "id",
+    "title",
+    "source_type",
+    "source_uri",
+    "file_hash",
+    "rights_note",
+    "status",
+    "created"
+  ],
+  "properties": {
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "created": {
+      "type": "string",
+      "format": "date"
+    },
+    "updated": {
+      "type": "string",
+      "format": "date"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^SRC-[0-9]{4}-[0-9]{6}$"
+    },
+    "source_type": {
+      "enum": [
+        "book",
+        "article",
+        "paper",
+        "course",
+        "video",
+        "audio",
+        "web",
+        "document",
+        "project",
+        "manual",
+        "image"
+      ]
+    },
+    "source_uri": {
+      "type": "string"
+    },
+    "file_hash": {
+      "type": "string",
+      "pattern": "^([a-f0-9]{64}|unknown)$"
+    },
+    "rights_note": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "registered",
+        "parsed",
+        "distilled",
+        "archived"
+      ]
+    },
+    "author": {
+      "type": "string"
+    },
+    "publisher": {
+      "type": "string"
+    },
+    "edition": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BrainHub Relation v0.1",
+  "type": "object",
+  "required": [
+    "id",
+    "from_id",
+    "to_id",
+    "relation_type",
+    "reason",
+    "evidence_refs",
+    "status",
+    "created"
+  ],
+  "properties": {
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "created": {
+      "type": "string",
+      "format": "date"
+    },
+    "updated": {
+      "type": "string",
+      "format": "date"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^REL-[0-9]{4}-[0-9]{6}$"
+    },
+    "from_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "to_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "relation_type": {
+      "enum": [
+        "RELATED_TO",
+        "IS_A",
+        "PART_OF",
+        "SUPPORTS",
+        "CONTRADICTS",
+        "EXTENDS",
+        "APPLIES_TO",
+        "DERIVED_FROM",
+        "EXAMPLE_OF",
+        "PREREQUISITE_OF",
+        "IMPLEMENTS"
+      ]
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "status": {
+      "enum": [
+        "candidate",
+        "confirmed",
+        "rejected"
+      ]
+    }
+  },
+  "additionalProperties": true,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "relation_type": {
+            "enum": [
+              "SUPPORTS",
+              "CONTRADICTS",
+              "DERIVED_FROM"
+            ]
+          }
+        },
+        "required": [
+          "relation_type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "evidence_refs": {
+            "minItems": 1
+          }
+        }
+      }
+    }
+  ]
+}

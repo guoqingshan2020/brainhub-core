@@ -1,0 +1,32 @@
+# 初始化配置契约；尚未接入检索服务。未实现能力显式关闭。
+knowledge:
+  default_status: [published]
+  allow_draft: false
+  default_mode: knowledge_first
+retrieval:
+  keyword:
+    enabled: true
+  fulltext:
+    enabled: true
+  vector:
+    enabled: false
+    top_k: 20
+  rerank:
+    enabled: false
+    top_k: 8
+  graph:
+    enabled: false
+    max_hops: 1
+    only_confirmed_relations: true
+embedding:
+  provider: local
+  model: bge-m3
+  version: null # 启用前填写实际固定版本，不把 pinned 当作真实版本
+  rebuild_on_model_change: true
+citations:
+  require_card_id: true
+  require_source_locator: true
+  verify_quote: true
+index:
+  incremental: true
+  hash_algorithm: sha256
