@@ -6,7 +6,7 @@ import pytest
 
 pytest.importorskip("psycopg")
 
-from brainhub.platform.db import transaction
+from brainhub.platform.db import TENANT_RLS_TABLES, transaction
 
 
 def role(**changes):
@@ -61,14 +61,23 @@ def test_missing_forced_rls_fails_before_tenant_queries(monkeypatch):
 
 
 def test_session_hash_is_transaction_local_parameter_not_sql_interpolation(monkeypatch):
-    conn = connection(monkeypatch, [role(), {"count": 37, "safe": True}])
+    conn = connection(
+        monkeypatch, [role(), {"count": len(TENANT_RLS_TABLES), "safe": True}]
+    )
     with transaction("unused", "app", "fixture_hash"):
         pass
     calls = [(c.args[0], c.args[1:]) for c in conn.execute.call_args_list]
     assert ("SELECT set_config('brainhub.session_hash', %s, true)", (("fixture_hash",),)) in calls
+    catalog_params = [params for sql, params in calls if "relrowsecurity" in sql][0][0][0]
+    assert set(catalog_params) == set(TENANT_RLS_TABLES)
+    assert {
+        "credential_proposals",
+        "workspace_model_policies",
+        "task_cloud_consents",
+    } <= set(catalog_params)
 
 
-@pytest.mark.parametrize("count", [5, 21, 28, 30])
+@pytest.mark.parametrize("count", [5, 21, 28, 30, 37])
 def test_incomplete_or_unexpected_rls_catalog_is_rejected(monkeypatch, count):
     connection(monkeypatch, [role(), {"count": count, "safe": True}])
     with pytest.raises(RuntimeError, match="row security"):
