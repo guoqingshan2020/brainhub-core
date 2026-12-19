@@ -1,0 +1,891 @@
+{
+  "suite": "fact-constraint-sidecar-v1",
+  "date": "2026-12-09",
+  "scope": "authored-offline-integration",
+  "passed": true,
+  "cases": [
+    {
+      "case": "equivalent-but-legacy-rejected",
+      "expected_legacy_passed": false,
+      "expected_sidecar_status": "supported_constraints_match",
+      "passed": true,
+      "plan": {
+        "passed": true,
+        "facts": 3
+      },
+      "assessment": {
+        "version": "fact-constraint-sidecar-v1",
+        "legacy_version": "sentence-plan-rewrite-v1",
+        "constraint_version": "controlled-claim-constraints-v1",
+        "legacy": {
+          "passed": false,
+          "facts": [
+            {
+              "sentence_id": 0,
+              "passed": false,
+              "codes": [
+                "FACT_CONDITION_OR_NEGATION_MISSING"
+              ]
+            },
+            {
+              "sentence_id": 1,
+              "passed": false,
+              "codes": [
+                "FACT_CONDITION_OR_NEGATION_MISSING"
+              ]
+            },
+            {
+              "sentence_id": 2,
+              "passed": false,
+              "codes": [
+                "FACT_CONDITION_OR_NEGATION_MISSING",
+                "FACT_ORDER_INVALID"
+              ]
+            }
+          ]
+        },
+        "sidecar": {
+          "status": "supported_constraints_match",
+          "facts": [
+            {
+              "version": "controlled-claim-constraints-v1",
+              "constraint_match": true,
+              "status": "supported_constraints_match",
+              "codes": [],
+              "review_required": true,
+              "semantic_acceptance": "not-established",
+              "sentence_id": 0,
+              "source_spans": {
+                "kind": "past_unperformed",
+                "slots": [
+                  {
+                    "role": "context",
+                    "start": 0,
+                    "end": 4
+                  },
+                  {
+                    "role": "polarity",
+                    "start": 4,
+                    "end": 5
+                  },
+                  {
+                    "role": "action",
+                    "start": 5,
+                    "end": 7
+                  },
+                  {
+                    "role": "object",
+                    "start": 7,
+                    "end": 14
+                  }
+                ]
+              },
+              "body_spans": {
+                "kind": "past_unperformed",
+                "slots": [
+                  {
+                    "role": "context",
+                    "start": 0,
+                    "end": 4
+                  },
+                  {
+                    "role": "polarity",
+                    "start": 4,
+                    "end": 5
+                  },
+                  {
+                    "role": "object",
+                    "start": 6,
+                    "end": 13
+                  },
+                  {
+                    "role": "action",
+                    "start": 15,
+                    "end": 17
+                  }
+                ]
+              }
+            },
+            {
+              "version": "controlled-claim-constraints-v1",
+              "constraint_match": true,
+              "status": "supported_constraints_match",
+              "codes": [],
+              "review_required": true,
+              "semantic_acceptance": "not-established",
+              "sentence_id": 1,
+              "source_spans": {
+                "kind": "necessary_condition",
+                "slots": [
+                  {
+                    "role": "necessity",
+                    "start": 0,
+                    "end": 2
+                  },
+                  {
+                    "role": "condition_a",
+                    "start": 2,
+                    "end": 6
+                  },
+                  {
+                    "role": "condition_b",
+                    "start": 7,
+                    "end": 11
+                  },
+                  {
+                    "role": "action",
+                    "start": 14,
+                    "end": 18
+                  }
+                ]
+              },
+              "body_spans": {
+                "kind": "necessary_condition",
+                "slots": [
+                  {
+                    "role": "condition_a",
+                    "start": 0,
+                    "end": 4
+                  },
+                  {
+                    "role": "condition_b",
+                    "start": 5,
+                    "end": 9
+                  },
+                  {
+                    "role": "necessity",
+                    "start": 11,
+                    "end": 13
+                  },
+                  {
+                    "role": "action",
+                    "start": 13,
+                    "end": 17
+                  }
+                ]
+              }
+            },
+            {
+              "version": "controlled-claim-constraints-v1",
+              "constraint_match": true,
+              "status": "supported_constraints_match",
+              "codes": [],
+              "review_required": true,
+              "semantic_acceptance": "not-established",
+              "sentence_id": 2,
+              "source_spans": {
+                "kind": "ordered_operations",
+                "slots": [
+                  {
+                    "role": "entity",
+                    "start": 2,
+                    "end": 4
+                  },
+                  {
+                    "role": "first_key",
+                    "start": 5,
+                    "end": 7
+                  },
+                  {
+                    "role": "second_key",
+                    "start": 17,
+                    "end": 19
+                  }
+                ]
+              },
+              "body_spans": {
+                "kind": "ordered_operations",
+                "slots": [
+                  {
+                    "role": "first_key",
+                    "start": 2,
+                    "end": 4
+                  },
+                  {
+                    "role": "entity",
+                    "start": 5,
+                    "end": 7
+                  },
+                  {
+                    "role": "second_key",
+                    "start": 18,
+                    "end": 20
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "acceptance": "not-established",
+        "review_required": true,
+        "human_semantic_review": "pending",
+        "production_quality": "not-evaluated"
+      }
+    },
+    {
+      "case": "changed-object-legacy-passed",
+      "expected_legacy_passed": true,
+      "expected_sidecar_status": "rejected",
+      "passed": true,
+      "plan": {
+        "passed": true,
+        "facts": 3
+      },
+      "assessment": {
+        "version": "fact-constraint-sidecar-v1",
+        "legacy_version": "sentence-plan-rewrite-v1",
+        "constraint_version": "controlled-claim-constraints-v1",
+        "legacy": {
+          "passed": true,
+          "facts": [
+            {
+              "sentence_id": 0,
+              "passed": true,
+              "codes": []
+            },
+            {
+              "sentence_id": 1,
+              "passed": true,
+              "codes": []
+            },
+            {
+              "sentence_id": 2,
+              "passed": true,
+              "codes": []
+            }
+          ]
+        },
+        "sidecar": {
+          "status": "rejected",
+          "facts": [
+            {
+              "version": "controlled-claim-constraints-v1",
+              "constraint_match": false,
+              "status": "rejected",
+              "codes": [
+                "CONSTRAINT_SLOT_CHANGED"
+              ],
+              "review_required": true,
+              "semantic_acceptance": "not-established",
+              "changed_roles": [
+                "object"
+              ],
+              "sentence_id": 0,
+              "source_spans": {
+                "kind": "past_unperformed",
+                "slots": [
+                  {
+                    "role": "context",
+                    "start": 0,
+                    "end": 4
+                  },
+                  {
+                    "role": "polarity",
+                    "start": 4,
+                    "end": 5
+                  },
+                  {
+                    "role": "action",
+                    "start": 5,
+                    "end": 7
+                  },
+                  {
+                    "role": "object",
+                    "start": 7,
+                    "end": 14
+                  }
+                ]
+              },
+              "body_spans": {
+                "kind": "past_unperformed",
+                "slots": [
+                  {
+                    "role": "context",
+                    "start": 0,
+                    "end": 4
+                  },
+                  {
+                    "role": "polarity",
+                    "start": 4,
+                    "end": 5
+                  },
+                  {
+                    "role": "action",
+                    "start": 5,
+                    "end": 7
+                  },
+                  {
+                    "role": "object",
+                    "start": 7,
+                    "end": 14
+                  }
+                ]
+              }
+            },
+            {
+              "version": "controlled-claim-constraints-v1",
+              "constraint_match": true,
+              "status": "supported_constraints_match",
+              "codes": [],
+              "review_required": true,
+              "semantic_acceptance": "not-established",
+              "sentence_id": 1,
+              "source_spans": {
+                "kind": "necessary_condition",
+                "slots": [
+                  {
+                    "role": "necessity",
+                    "start": 0,
+                    "end": 2
+                  },
+                  {
+                    "role": "condition_a",
+                    "start": 2,
+                    "end": 6
+                  },
+                  {
+                    "role": "condition_b",
+                    "start": 7,
+                    "end": 11
+                  },
+                  {
+                    "role": "action",
+                    "start": 14,
+                    "end": 18
+                  }
+                ]
+              },
+              "body_spans": {
+                "kind": "necessary_condition",
+                "slots": [
+                  {
+                    "role": "necessity",
+                    "start": 0,
+                    "end": 2
+                  },
+                  {
+                    "role": "condition_a",
+                    "start": 3,
+                    "end": 7
+                  },
+                  {
+                    "role": "condition_b",
+                    "start": 8,
+                    "end": 12
+                  },
+                  {
+                    "role": "action",
+                    "start": 15,
+                    "end": 19
+                  }
+                ]
+              }
+            },
+            {
+              "version": "controlled-claim-constraints-v1",
+              "constraint_match": true,
+              "status": "supported_constraints_match",
+              "codes": [],
+              "review_required": true,
+              "semantic_acceptance": "not-established",
+              "sentence_id": 2,
+              "source_spans": {
+                "kind": "ordered_operations",
+                "slots": [
+                  {
+                    "role": "entity",
+                    "start": 2,
+                    "end": 4
+                  },
+                  {
+                    "role": "first_key",
+                    "start": 5,
+                    "end": 7
+                  },
+                  {
+                    "role": "second_key",
+                    "start": 17,
+                    "end": 19
+                  }
+                ]
+              },
+              "body_spans": {
+                "kind": "ordered_operations",
+                "slots": [
+                  {
+                    "role": "first_key",
+                    "start": 2,
+                    "end": 4
+                  },
+                  {
+                    "role": "entity",
+                    "start": 5,
+                    "end": 7
+                  },
+                  {
+                    "role": "second_key",
+                    "start": 17,
+                    "end": 19
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "acceptance": "not-established",
+        "review_required": true,
+        "human_semantic_review": "pending",
+        "production_quality": "not-evaluated"
+      }
+    },
+    {
+      "case": "unknown-addition-legacy-passed",
+      "expected_legacy_passed": true,
+      "expected_sidecar_status": "needs_review",
+      "passed": true,
+      "plan": {
+        "passed": true,
+        "facts": 3
+      },
+      "assessment": {
+        "version": "fact-constraint-sidecar-v1",
+        "legacy_version": "sentence-plan-rewrite-v1",
+        "constraint_version": "controlled-claim-constraints-v1",
+        "legacy": {
+          "passed": true,
+          "facts": [
+            {
+              "sentence_id": 0,
+              "passed": true,
+              "codes": []
+            },
+            {
+              "sentence_id": 1,
+              "passed": true,
+              "codes": []
+            },
+            {
+              "sentence_id": 2,
+              "passed": true,
+              "codes": []
+            }
+          ]
+        },
+        "sidecar": {
+          "status": "needs_review",
+          "facts": [
+            {
+              "version": "controlled-claim-constraints-v1",
+              "constraint_match": false,
+              "status": "needs_review",
+              "codes": [
+                "BODY_CONSTRUCTION_UNSUPPORTED"
+              ],
+              "review_required": true,
+              "semantic_acceptance": "not-established",
+              "sentence_id": 0,
+              "source_spans": {
+                "kind": "past_unperformed",
+                "slots": [
+                  {
+                    "role": "context",
+                    "start": 0,
+                    "end": 4
+                  },
+                  {
+                    "role": "polarity",
+                    "start": 4,
+                    "end": 5
+                  },
+                  {
+                    "role": "action",
+                    "start": 5,
+                    "end": 7
+                  },
+                  {
+                    "role": "object",
+                    "start": 7,
+                    "end": 14
+                  }
+                ]
+              },
+              "body_spans": null
+            },
+            {
+              "version": "controlled-claim-constraints-v1",
+              "constraint_match": true,
+              "status": "supported_constraints_match",
+              "codes": [],
+              "review_required": true,
+              "semantic_acceptance": "not-established",
+              "sentence_id": 1,
+              "source_spans": {
+                "kind": "necessary_condition",
+                "slots": [
+                  {
+                    "role": "necessity",
+                    "start": 0,
+                    "end": 2
+                  },
+                  {
+                    "role": "condition_a",
+                    "start": 2,
+                    "end": 6
+                  },
+                  {
+                    "role": "condition_b",
+                    "start": 7,
+                    "end": 11
+                  },
+                  {
+                    "role": "action",
+                    "start": 14,
+                    "end": 18
+                  }
+                ]
+              },
+              "body_spans": {
+                "kind": "necessary_condition",
+                "slots": [
+                  {
+                    "role": "necessity",
+                    "start": 0,
+                    "end": 2
+                  },
+                  {
+                    "role": "condition_a",
+                    "start": 3,
+                    "end": 7
+                  },
+                  {
+                    "role": "condition_b",
+                    "start": 8,
+                    "end": 12
+                  },
+                  {
+                    "role": "action",
+                    "start": 15,
+                    "end": 19
+                  }
+                ]
+              }
+            },
+            {
+              "version": "controlled-claim-constraints-v1",
+              "constraint_match": true,
+              "status": "supported_constraints_match",
+              "codes": [],
+              "review_required": true,
+              "semantic_acceptance": "not-established",
+              "sentence_id": 2,
+              "source_spans": {
+                "kind": "ordered_operations",
+                "slots": [
+                  {
+                    "role": "entity",
+                    "start": 2,
+                    "end": 4
+                  },
+                  {
+                    "role": "first_key",
+                    "start": 5,
+                    "end": 7
+                  },
+                  {
+                    "role": "second_key",
+                    "start": 17,
+                    "end": 19
+                  }
+                ]
+              },
+              "body_spans": {
+                "kind": "ordered_operations",
+                "slots": [
+                  {
+                    "role": "first_key",
+                    "start": 2,
+                    "end": 4
+                  },
+                  {
+                    "role": "entity",
+                    "start": 5,
+                    "end": 7
+                  },
+                  {
+                    "role": "second_key",
+                    "start": 17,
+                    "end": 19
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "acceptance": "not-established",
+        "review_required": true,
+        "human_semantic_review": "pending",
+        "production_quality": "not-evaluated"
+      }
+    },
+    {
+      "case": "verbatim",
+      "expected_legacy_passed": false,
+      "expected_sidecar_status": "rejected",
+      "passed": true,
+      "plan": {
+        "passed": true,
+        "facts": 3
+      },
+      "assessment": {
+        "version": "fact-constraint-sidecar-v1",
+        "legacy_version": "sentence-plan-rewrite-v1",
+        "constraint_version": "controlled-claim-constraints-v1",
+        "legacy": {
+          "passed": false,
+          "facts": [
+            {
+              "sentence_id": 0,
+              "passed": false,
+              "codes": [
+                "FACT_NONVERBATIM_INVALID"
+              ]
+            },
+            {
+              "sentence_id": 1,
+              "passed": false,
+              "codes": [
+                "FACT_NONVERBATIM_INVALID"
+              ]
+            },
+            {
+              "sentence_id": 2,
+              "passed": false,
+              "codes": [
+                "FACT_NONVERBATIM_INVALID"
+              ]
+            }
+          ]
+        },
+        "sidecar": {
+          "status": "rejected",
+          "facts": [
+            {
+              "version": "controlled-claim-constraints-v1",
+              "constraint_match": true,
+              "status": "rejected",
+              "codes": [
+                "NONVERBATIM_REQUIRED"
+              ],
+              "review_required": true,
+              "semantic_acceptance": "not-established",
+              "sentence_id": 0,
+              "source_spans": {
+                "kind": "past_unperformed",
+                "slots": [
+                  {
+                    "role": "context",
+                    "start": 0,
+                    "end": 4
+                  },
+                  {
+                    "role": "polarity",
+                    "start": 4,
+                    "end": 5
+                  },
+                  {
+                    "role": "action",
+                    "start": 5,
+                    "end": 7
+                  },
+                  {
+                    "role": "object",
+                    "start": 7,
+                    "end": 14
+                  }
+                ]
+              },
+              "body_spans": {
+                "kind": "past_unperformed",
+                "slots": [
+                  {
+                    "role": "context",
+                    "start": 0,
+                    "end": 4
+                  },
+                  {
+                    "role": "polarity",
+                    "start": 4,
+                    "end": 5
+                  },
+                  {
+                    "role": "action",
+                    "start": 5,
+                    "end": 7
+                  },
+                  {
+                    "role": "object",
+                    "start": 7,
+                    "end": 14
+                  }
+                ]
+              }
+            },
+            {
+              "version": "controlled-claim-constraints-v1",
+              "constraint_match": true,
+              "status": "rejected",
+              "codes": [
+                "NONVERBATIM_REQUIRED"
+              ],
+              "review_required": true,
+              "semantic_acceptance": "not-established",
+              "sentence_id": 1,
+              "source_spans": {
+                "kind": "necessary_condition",
+                "slots": [
+                  {
+                    "role": "necessity",
+                    "start": 0,
+                    "end": 2
+                  },
+                  {
+                    "role": "condition_a",
+                    "start": 2,
+                    "end": 6
+                  },
+                  {
+                    "role": "condition_b",
+                    "start": 7,
+                    "end": 11
+                  },
+                  {
+                    "role": "action",
+                    "start": 14,
+                    "end": 18
+                  }
+                ]
+              },
+              "body_spans": {
+                "kind": "necessary_condition",
+                "slots": [
+                  {
+                    "role": "necessity",
+                    "start": 0,
+                    "end": 2
+                  },
+                  {
+                    "role": "condition_a",
+                    "start": 2,
+                    "end": 6
+                  },
+                  {
+                    "role": "condition_b",
+                    "start": 7,
+                    "end": 11
+                  },
+                  {
+                    "role": "action",
+                    "start": 14,
+                    "end": 18
+                  }
+                ]
+              }
+            },
+            {
+              "version": "controlled-claim-constraints-v1",
+              "constraint_match": true,
+              "status": "rejected",
+              "codes": [
+                "NONVERBATIM_REQUIRED"
+              ],
+              "review_required": true,
+              "semantic_acceptance": "not-established",
+              "sentence_id": 2,
+              "source_spans": {
+                "kind": "ordered_operations",
+                "slots": [
+                  {
+                    "role": "entity",
+                    "start": 2,
+                    "end": 4
+                  },
+                  {
+                    "role": "first_key",
+                    "start": 5,
+                    "end": 7
+                  },
+                  {
+                    "role": "second_key",
+                    "start": 17,
+                    "end": 19
+                  }
+                ]
+              },
+              "body_spans": {
+                "kind": "ordered_operations",
+                "slots": [
+                  {
+                    "role": "entity",
+                    "start": 2,
+                    "end": 4
+                  },
+                  {
+                    "role": "first_key",
+                    "start": 5,
+                    "end": 7
+                  },
+                  {
+                    "role": "second_key",
+                    "start": 17,
+                    "end": 19
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "acceptance": "not-established",
+        "review_required": true,
+        "human_semantic_review": "pending",
+        "production_quality": "not-evaluated"
+      }
+    },
+    {
+      "case": "invalid-evidence",
+      "expected_legacy_passed": false,
+      "expected_sidecar_status": "blocked-by-input",
+      "passed": true,
+      "plan": {
+        "passed": true,
+        "facts": 3
+      },
+      "assessment": {
+        "version": "fact-constraint-sidecar-v1",
+        "legacy_version": "sentence-plan-rewrite-v1",
+        "constraint_version": "controlled-claim-constraints-v1",
+        "legacy": {
+          "passed": false,
+          "code": "FACT_SCHEMA_INVALID"
+        },
+        "sidecar": {
+          "status": "blocked-by-input",
+          "facts": []
+        },
+        "acceptance": "not-established",
+        "review_required": true,
+        "human_semantic_review": "pending",
+        "production_quality": "not-evaluated"
+      }
+    }
+  ],
+  "cloud_calls": false,
+  "business_data_used": false,
+  "model_quality": "not-evaluated",
+  "acceptance": "not-established",
+  "human_semantic_review": "pending",
+  "rule_fingerprints": {
+    "legacy": "1460306aefa7ead021b41fcf1805542cbce1406aa3e8a792d7ee72f41ea1da53",
+    "constraints": "97ac09390bac1b1d533651eae5718da2ea220876bf05576acbddca3effa0672f"
+  },
+  "runner_sha256": "f38fde3faf85fc0820e3f1439447c00ba8d0036f4bca7a10a4b84129cc162b9b"
+}

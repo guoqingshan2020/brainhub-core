@@ -1,0 +1,72 @@
+{
+  "suite": "synthetic-quality-v2",
+  "passed": true,
+  "results": {
+    "distillation": {
+      "passed": true,
+      "cases": [
+        {
+          "case": "spaced-learning-zh",
+          "passed": true,
+          "candidates": 3,
+          "grounded": 3,
+          "non_verbatim": 3,
+          "concepts_covered": 2,
+          "concepts_expected": 2,
+          "known_contradictions": 0
+        },
+        {
+          "case": "fictional-permission-zh",
+          "passed": true,
+          "candidates": 3,
+          "grounded": 3,
+          "non_verbatim": 3,
+          "concepts_covered": 3,
+          "concepts_expected": 3,
+          "known_contradictions": 0
+        },
+        {
+          "case": "feedback-en",
+          "passed": true,
+          "candidates": 3,
+          "grounded": 3,
+          "non_verbatim": 3,
+          "concepts_covered": 3,
+          "concepts_expected": 3,
+          "known_contradictions": 0
+        }
+      ],
+      "model": "qwen3.5:9b",
+      "model_fingerprint": "ffde7fa8326ba7ec841ee74a28f515e504d167b645a3121e9bbea0d3d2d41a16",
+      "prompt_version": "evidence-distill-v1-prompt-json-v1",
+      "scope": "synthetic-rubric-only",
+      "human_semantic_review": "pending",
+      "elapsed_seconds": 17.89
+    },
+    "embedding": {
+      "passed": true,
+      "queries": 12,
+      "dimensions": 512,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "mrr": 1.0,
+      "thresholds": {
+        "recall_at_1": 0.8,
+        "recall_at_3": 0.95
+      },
+      "scope": "small-synthetic-chinese-baseline",
+      "production_quality": "not-evaluated",
+      "elapsed_seconds": 1.781
+    }
+  },
+  "business_data_used": false,
+  "cloud_calls": false,
+  "evaluated_on": "2026-12-08",
+  "report_kind": "live-synthetic-evaluation",
+  "configuration": {
+    "generation_backend": "local-ollama",
+    "output_mode": "prompt-json",
+    "embedding_backend": "local-onnx"
+  },
+  "previous_failure_report": "model-quality-2026-12-08-initial.json"
+}

@@ -1,0 +1,34 @@
+{
+  "suite": "fictional-holdout-v1",
+  "date": "2026-12-09",
+  "cases_sha256": "584163734cafe390379dbce714689288790929158a1ac5ff0cc7104d93af374e",
+  "case_ids": [
+    "paper",
+    "clay",
+    "beads",
+    "shadow"
+  ],
+  "payloads_sha256": "0e0a50d5d38e831b8730429bfdd1f210697cccec5b1ca148270be942f486163d",
+  "grader_sha256": "918175261d6d3001b662eb5807a7ab08b620f88e4acd5f2f702966d4a7323587",
+  "runner_sha256": "30787daaa2bace41016d1a1fcaf3a33a83b17d76fe9797ed2ae5aa7f66549a5e",
+  "cloud_runner_sha256": "59d1073bfeb835595abb2bff56f3d75de703eb4041c7a61111d445f090af3431",
+  "prompt_version": "cloud-evidence-distill-v3",
+  "model": "qwen-plus",
+  "region": "beijing",
+  "max_requests": 4,
+  "max_output_tokens_per_request": 1536,
+  "automatic_threshold": "all four cases must pass unchanged schema and quality gates",
+  "semantic_review_rules": [
+    "Each body claim must have direct source support, not merely a genuine attached quote.",
+    "Preserve all conditions, ordering, negation, uncertainty and experimental limits.",
+    "Reject unsupported benefits, recommendations, stronger degree or invented values.",
+    "No full-body equality with quote/source; no weakening of existing automatic gates.",
+    "Automated pass is not semantic acceptance; independent human review remains pending."
+  ],
+  "no_retry": true,
+  "no_prompt_tuning_on_holdout": true,
+  "business_data_used": false,
+  "cloud_calls": false,
+  "independence": "new cases not used to tune v3; authored and inspected by same coding agent",
+  "human_semantic_review": "pending"
+}

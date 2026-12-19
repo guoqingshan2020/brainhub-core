@@ -1,0 +1,19 @@
+{
+  "suite": "cloud-fictional-quality-v1",
+  "region": "beijing",
+  "generation_model": "qwen-plus",
+  "embedding_model": "text-embedding-v4",
+  "authorized": true,
+  "business_data_used": false,
+  "cloud_calls": false,
+  "requests_attempted": 0,
+  "requests_successful": 0,
+  "usage": [],
+  "passed": false,
+  "status": "not-executed",
+  "results": {},
+  "human_semantic_review": "pending",
+  "production_quality": "not-evaluated",
+  "code": "CLOUD_KEY_MISSING",
+  "credentials_present": false
+}

@@ -1,0 +1,60 @@
+{
+  "suite": "cloud-template-plan-v1",
+  "date": "2026-12-09",
+  "scope": "synthetic-development-not-independent-holdout",
+  "status": "live-evaluation",
+  "cloud_calls": true,
+  "business_data_used": false,
+  "automatic_checks_passed": true,
+  "acceptance": "not-established",
+  "human_semantic_review": "pending",
+  "free_form_summary_quality": "not-evaluated",
+  "generation_method": "source-bound-templates-v1",
+  "model_role": "template-selection-only",
+  "requests_attempted": 3,
+  "requests_successful": 3,
+  "usage": [
+    {
+      "route": "chat/completions",
+      "prompt_tokens": 380,
+      "total_tokens": 434,
+      "completion_tokens": 54
+    },
+    {
+      "route": "chat/completions",
+      "prompt_tokens": 359,
+      "total_tokens": 414,
+      "completion_tokens": 55
+    },
+    {
+      "route": "chat/completions",
+      "prompt_tokens": 360,
+      "total_tokens": 415,
+      "completion_tokens": 55
+    }
+  ],
+  "cases": [
+    {
+      "case": "cork",
+      "passed": true,
+      "cards": 3,
+      "review_required": true,
+      "acceptance": "not-established"
+    },
+    {
+      "case": "thread",
+      "passed": true,
+      "cards": 3,
+      "review_required": true,
+      "acceptance": "not-established"
+    },
+    {
+      "case": "shell",
+      "passed": true,
+      "cards": 3,
+      "review_required": true,
+      "acceptance": "not-established"
+    }
+  ],
+  "protocol_sha256": "87fcfc70633afe2ee5339c623391921acf39b81514c6d9bb7407a76aa1c044fa"
+}

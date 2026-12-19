@@ -1,0 +1,137 @@
+{
+  "suite": "sentence-plan-rewrite-v1",
+  "date": "2026-12-09",
+  "scope": "development-not-holdout",
+  "protocol_sha256": "872240ffed484b1ab35eee0ccc50668162bcc47c6cc230d7ff82ae96dcaea033",
+  "passed": false,
+  "cloud_calls": true,
+  "status": "live-evaluation",
+  "business_data_used": false,
+  "acceptance": "not-established",
+  "human_semantic_review": "pending",
+  "production_quality": "not-evaluated",
+  "requests_attempted": 6,
+  "requests_successful": 6,
+  "usage": [
+    {
+      "route": "chat/completions",
+      "prompt_tokens": 249,
+      "total_tokens": 345,
+      "completion_tokens": 96
+    },
+    {
+      "route": "chat/completions",
+      "prompt_tokens": 400,
+      "total_tokens": 580,
+      "completion_tokens": 180
+    },
+    {
+      "route": "chat/completions",
+      "prompt_tokens": 260,
+      "total_tokens": 367,
+      "completion_tokens": 107
+    },
+    {
+      "route": "chat/completions",
+      "prompt_tokens": 411,
+      "total_tokens": 621,
+      "completion_tokens": 210
+    },
+    {
+      "route": "chat/completions",
+      "prompt_tokens": 267,
+      "total_tokens": 381,
+      "completion_tokens": 114
+    },
+    {
+      "route": "chat/completions",
+      "prompt_tokens": 418,
+      "total_tokens": 632,
+      "completion_tokens": 214
+    }
+  ],
+  "cases": [
+    {
+      "case": "ribbon",
+      "passed": false,
+      "facts": [
+        {
+          "sentence_id": 0,
+          "passed": false,
+          "codes": [
+            "FACT_CONDITION_OR_NEGATION_MISSING"
+          ]
+        },
+        {
+          "sentence_id": 1,
+          "passed": false,
+          "codes": [
+            "FACT_CONDITION_OR_NEGATION_MISSING"
+          ]
+        },
+        {
+          "sentence_id": 2,
+          "passed": false,
+          "codes": [
+            "FACT_CONDITION_OR_NEGATION_MISSING"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "ink",
+      "passed": false,
+      "facts": [
+        {
+          "sentence_id": 0,
+          "passed": false,
+          "codes": [
+            "FACT_CONDITION_OR_NEGATION_MISSING"
+          ]
+        },
+        {
+          "sentence_id": 1,
+          "passed": false,
+          "codes": [
+            "FACT_CONDITION_OR_NEGATION_MISSING"
+          ]
+        },
+        {
+          "sentence_id": 2,
+          "passed": false,
+          "codes": [
+            "FACT_CONDITION_OR_NEGATION_MISSING"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "wheel",
+      "passed": false,
+      "facts": [
+        {
+          "sentence_id": 0,
+          "passed": false,
+          "codes": [
+            "FACT_CONDITION_OR_NEGATION_MISSING",
+            "FACT_ORDER_INVALID"
+          ]
+        },
+        {
+          "sentence_id": 1,
+          "passed": false,
+          "codes": [
+            "FACT_CONDITION_OR_NEGATION_MISSING"
+          ]
+        },
+        {
+          "sentence_id": 2,
+          "passed": false,
+          "codes": [
+            "FACT_CONDITION_OR_NEGATION_MISSING"
+          ]
+        }
+      ]
+    }
+  ]
+}

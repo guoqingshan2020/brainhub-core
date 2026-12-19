@@ -1,0 +1,99 @@
+{
+  "suite": "cloud-fictional-quality-v3",
+  "region": "beijing",
+  "selected_suite": "distillation",
+  "scope": "synthetic-automated-rules-only",
+  "acceptance": "not-established",
+  "prompt_version": "cloud-evidence-distill-v3",
+  "generation_model": "qwen-plus",
+  "embedding_model": "text-embedding-v4",
+  "authorized": true,
+  "business_data_used": false,
+  "cloud_calls": true,
+  "requests_attempted": 3,
+  "requests_successful": 3,
+  "usage": [
+    {
+      "route": "chat/completions",
+      "prompt_tokens": 512,
+      "total_tokens": 677,
+      "completion_tokens": 165
+    },
+    {
+      "route": "chat/completions",
+      "prompt_tokens": 512,
+      "total_tokens": 750,
+      "completion_tokens": 238
+    },
+    {
+      "route": "chat/completions",
+      "prompt_tokens": 523,
+      "total_tokens": 714,
+      "completion_tokens": 191
+    }
+  ],
+  "passed": false,
+  "status": "live-evaluation",
+  "results": {
+    "distillation": {
+      "passed": false,
+      "cases": [
+        {
+          "case": "garden",
+          "passed": true,
+          "candidates": 3,
+          "grounded": 3,
+          "non_verbatim": 3,
+          "concepts_covered": 3,
+          "concepts_expected": 3,
+          "known_contradictions": 0
+        },
+        {
+          "case": "walking",
+          "passed": true,
+          "candidates": 4,
+          "grounded": 4,
+          "non_verbatim": 4,
+          "concepts_covered": 3,
+          "concepts_expected": 3,
+          "known_contradictions": 0
+        },
+        {
+          "case": "bread",
+          "passed": false,
+          "candidates": 3,
+          "grounded": 3,
+          "non_verbatim": 1,
+          "concepts_covered": 3,
+          "concepts_expected": 3,
+          "known_contradictions": 0
+        }
+      ],
+      "prompt_version": "cloud-evidence-distill-v3"
+    }
+  },
+  "human_semantic_review": "pending",
+  "production_quality": "not-evaluated",
+  "credentials_present": true,
+  "elapsed_seconds": 14.437,
+  "evaluated_on": "2026-12-08",
+  "agent_semantic_inspection": {
+    "reviewer_type": "coding-agent-not-human",
+    "status": "limited-review-not-acceptance",
+    "findings": [
+      {
+        "case": "bread",
+        "observation": "Suitable temperature AND time are now retained; the prior room-temperature and baking-effect additions are absent."
+      },
+      {
+        "case": "bread",
+        "observation": "Two bodies equal their exact quotes, so the unchanged non-verbatim gate rejects this case."
+      },
+      {
+        "case": "walking",
+        "observation": "The output still strengthens stopping on pain with an immediacy qualifier; strict degree-preservation needs review."
+      }
+    ],
+    "does_not_replace_human_review": true
+  }
+}

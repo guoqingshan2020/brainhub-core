@@ -1,0 +1,6 @@
+﻿import {test} from 'node:test';import assert from 'node:assert/strict';
+import {consumeEvents} from '../src/events.js';
+import {readFile} from 'node:fs/promises';
+test('presentation modules render untrusted content as text without persistent sessions',async()=>{for(const name of ['main','cards','search','sharing','design','portability','admin','book-preview','book-source-reader','source-block-inspector']){const source=await readFile(new URL('../src/'+name+'.js',import.meta.url),'utf8');assert.doesNotMatch(source,/innerHTML|outerHTML|insertAdjacentHTML|localStorage|sessionStorage/);}});
+test('SSE supports CRLF, heartbeat and partial buffers',()=>{const events=[];let buffer=consumeEvents(': heartbeat\r\n\r\nid: 2\r\nevent: progress\r\ndata: {"sequence":2}\r',e=>events.push(e));assert.equal(events.length,0);buffer=consumeEvents(buffer+'\n\r\n',e=>events.push(e));assert.equal(buffer,'');assert.deepEqual(events,[{id:2,type:'progress',data:{sequence:2}}]);});
+test('UI uses safe text nodes and no persistent token store',async()=>{const source=await readFile(new URL('../src/main.js',import.meta.url),'utf8');assert.equal(source.includes('innerHTML'),false);assert.equal(source.includes('localStorage'),false);assert.ok(source.includes("api('/auth/logout'"));});

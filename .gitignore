@@ -27,3 +27,8 @@ var/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Frontend generated artifacts
+web/dist/
+web/node_modules/
+.local/

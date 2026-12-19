@@ -1,0 +1,30 @@
+{
+  "suite": "synthetic-quality-v1",
+  "passed": false,
+  "results": {
+    "distillation": {
+      "passed": false,
+      "code": "LOCAL_MODEL_TIMEOUT",
+      "elapsed_seconds": 21.0
+    },
+    "embedding": {
+      "passed": true,
+      "queries": 12,
+      "dimensions": 512,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "mrr": 1.0,
+      "thresholds": {
+        "recall_at_1": 0.8,
+        "recall_at_3": 0.95
+      },
+      "scope": "small-synthetic-chinese-baseline",
+      "production_quality": "not-evaluated",
+      "elapsed_seconds": 1.5
+    }
+  },
+  "business_data_used": false,
+  "cloud_calls": false,
+  "evaluated_on": "2026-12-08",
+  "report_kind": "live-synthetic-evaluation"
+}

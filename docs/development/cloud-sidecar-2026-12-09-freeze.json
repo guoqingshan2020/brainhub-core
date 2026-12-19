@@ -1,0 +1,37 @@
+{
+  "suite": "cloud-fact-sidecar-v1",
+  "date": "2026-12-09",
+  "scope": "synthetic-development-not-independent-holdout",
+  "region": "beijing",
+  "model": "qwen-plus",
+  "payload_sha256": [
+    "9238688e501a8b4d9395c97f9666b5668b15b515fc21042e2b41a940f774780f",
+    "18a4230b7ed8500ef5f19b8398b5d3ec96199f401ad2bc070b4d4474af035068",
+    "7ee0de69c6243d0e60c84e5a4039865d475d2fb4beec67387e5d9e84396f90fe",
+    "4375039643fb815c311b7ef68fa322616e9b88c3717f903324ab29c76590f502",
+    "b4b1835a772ac48b38e05ea4204154e27f94f5aa48914d94e898ce9c7ef25339",
+    "a3986b09622f64ec395ab17ed7cee00cdc74caa8b75b86b9df8919f1efe78c05"
+  ],
+  "cases_sha256": "328c0a2c9e9f72d0272119136d4e67f97eae1f112e313c0de6b384e017a216e3",
+  "case_ids": [
+    "fabric",
+    "bamboo",
+    "rings"
+  ],
+  "fingerprints": {
+    "runner": "0969e93aeb3f1152aad0875913d643edb6aef236f998567eb8d55192dbe64a99",
+    "sidecar": "f38fde3faf85fc0820e3f1439447c00ba8d0036f4bca7a10a4b84129cc162b9b",
+    "legacy": "1460306aefa7ead021b41fcf1805542cbce1406aa3e8a792d7ee72f41ea1da53",
+    "constraints": "97ac09390bac1b1d533651eae5718da2ea220876bf05576acbddca3effa0672f",
+    "transport": "59d1073bfeb835595abb2bff56f3d75de703eb4041c7a61111d445f090af3431"
+  },
+  "max_requests": 6,
+  "max_output_tokens_per_request": 1536,
+  "no_retry": true,
+  "no_fallback": true,
+  "business_data_used": false,
+  "cloud_calls": false,
+  "human_semantic_review": "pending",
+  "automatic_gate": "all original scores pass AND all sidecar statuses match; not acceptance",
+  "review_rule": "independently inspect conditions, negation, tense, scope, additions and copy"
+}

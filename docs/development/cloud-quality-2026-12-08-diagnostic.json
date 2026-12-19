@@ -1,0 +1,26 @@
+{
+  "suite": "cloud-bread-diagnostic-original-prompt",
+  "evaluated_on": "2026-12-08",
+  "business_data_used": false,
+  "cloud_calls": true,
+  "requests_attempted": 1,
+  "requests_successful": 1,
+  "generation_model": "qwen-plus",
+  "passed": false,
+  "findings": [
+    {
+      "code": "CLOUD_OUTPUT_SCHEMA_INVALID",
+      "reason": "One exact quote has 7 characters; unchanged schema requires at least 8."
+    },
+    {
+      "code": "UNSUPPORTED_ADDITIONS_OBSERVED",
+      "reason": "Output added room-temperature cooling and stable baking effects absent from the fixed source."
+    }
+  ],
+  "usage": null,
+  "usage_note": "One-off diagnostic did not retain token usage; do not infer zero cost.",
+  "original_failed_output_not_retained": true,
+  "diagnostic_cannot_reconstruct_original_response": true,
+  "human_semantic_review": "pending",
+  "production_quality": "not-evaluated"
+}

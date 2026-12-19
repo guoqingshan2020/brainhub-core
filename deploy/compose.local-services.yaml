@@ -1,0 +1,35 @@
+﻿# Isolated WSL support services. Images must be approved, digest-pinned and supplied locally.
+# Host-side Python API/Worker use numeric loopback. This file does not upgrade the business DB.
+services:
+  minio:
+    image: ${BRAINHUB_MINIO_IMAGE:?Supply an approved MinIO image digest}
+    command: [server, /data, --console-address, ':9001']
+    environment:
+      MINIO_ROOT_USER_FILE: /run/secrets/minio_user
+      MINIO_ROOT_PASSWORD_FILE: /run/secrets/minio_password
+    secrets: [minio_user, minio_password]
+    ports: ['127.0.0.1:19000:9000', '127.0.0.1:19001:9001']
+    volumes: [minio_data:/data]
+    security_opt: ['no-new-privileges:true']
+  clamav:
+    image: ${BRAINHUB_CLAMAV_IMAGE:?Supply an approved official ClamAV image digest}
+    ports: ['127.0.0.1:13310:3310']
+    volumes: [clamav_signatures:/var/lib/clamav]
+    security_opt: ['no-new-privileges:true']
+  ollama:
+    image: ${BRAINHUB_OLLAMA_IMAGE:?Supply an approved official Ollama image digest}
+    environment:
+      OLLAMA_HOST: '0.0.0.0:11434'
+      OLLAMA_NO_CLOUD: '1'
+    ports: ['127.0.0.1:11434:11434']
+    volumes: [ollama_models:/root/.ollama]
+    security_opt: ['no-new-privileges:true']
+secrets:
+  minio_user:
+    file: ../.local/services/minio_user
+  minio_password:
+    file: ../.local/services/minio_password
+volumes:
+  minio_data:
+  clamav_signatures:
+  ollama_models:

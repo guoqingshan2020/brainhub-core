@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:brainhub:workspace-renamed:1",
+  "title": "Workspace renamed Outbox event",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "schema_version", "workspace_id", "event_type", "resource_id", "resource_version", "created_at"],
+  "properties": {
+    "id": {"type": "string", "format": "uuid"},
+    "schema_version": {"const": 1},
+    "workspace_id": {"type": "string", "format": "uuid"},
+    "event_type": {"const": "workspace.renamed"},
+    "resource_id": {"type": "string", "format": "uuid"},
+    "resource_version": {"type": "integer", "minimum": 2},
+    "created_at": {"type": "string", "format": "date-time"}
+  }
+}

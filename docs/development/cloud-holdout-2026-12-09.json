@@ -1,0 +1,85 @@
+{
+  "suite": "fictional-holdout-v1",
+  "date": "2026-12-09",
+  "passed": false,
+  "status": "live-evaluation",
+  "cloud_calls": true,
+  "business_data_used": false,
+  "human_semantic_review": "pending",
+  "acceptance": "not-established",
+  "production_quality": "not-evaluated",
+  "prompt_version": "cloud-evidence-distill-v3",
+  "generation_model": "qwen-plus",
+  "requests_attempted": 4,
+  "requests_successful": 4,
+  "usage": [
+    {
+      "route": "chat/completions",
+      "prompt_tokens": 519,
+      "total_tokens": 709,
+      "completion_tokens": 190
+    },
+    {
+      "route": "chat/completions",
+      "prompt_tokens": 522,
+      "total_tokens": 719,
+      "completion_tokens": 197
+    },
+    {
+      "route": "chat/completions",
+      "prompt_tokens": 530,
+      "total_tokens": 733,
+      "completion_tokens": 203
+    },
+    {
+      "route": "chat/completions",
+      "prompt_tokens": 534,
+      "total_tokens": 714,
+      "completion_tokens": 180
+    }
+  ],
+  "cases": [
+    {
+      "case": "paper",
+      "passed": true,
+      "candidates": 3,
+      "grounded": 3,
+      "non_verbatim": 3,
+      "concepts_covered": 4,
+      "concepts_expected": 4,
+      "known_contradictions": 0
+    },
+    {
+      "case": "clay",
+      "passed": false,
+      "candidates": 3,
+      "grounded": 3,
+      "non_verbatim": 2,
+      "concepts_covered": 4,
+      "concepts_expected": 4,
+      "known_contradictions": 0
+    },
+    {
+      "case": "beads",
+      "passed": true,
+      "candidates": 3,
+      "grounded": 3,
+      "non_verbatim": 3,
+      "concepts_covered": 5,
+      "concepts_expected": 5,
+      "known_contradictions": 0
+    },
+    {
+      "case": "shadow",
+      "passed": false,
+      "candidates": 2,
+      "grounded": 2,
+      "non_verbatim": 2,
+      "concepts_covered": 3,
+      "concepts_expected": 5,
+      "known_contradictions": 0
+    }
+  ],
+  "protocol_sha256": "764edc2a1ea300aa50c607560478fa99121fdead403e45b2d16ad7342b21d8dc",
+  "credentials_present": true
+}

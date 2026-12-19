@@ -1,0 +1,282 @@
+{
+  "suite": "offline-distillation-review-v1",
+  "date": "2026-12-09",
+  "scope": "fixed-fictional-workflow-simulation-not-semantic-evaluation",
+  "fingerprints": {
+    "module": "f87aac3eb705b4d4738977a70224880acd575963b0e862a6674a3b6910912004",
+    "runner": "97ab565c88d31ae17b4bb970f7cced580d14c937ceb419ebae187f4d693073c6"
+  },
+  "case_count": 8,
+  "passed": true,
+  "cases": [
+    {
+      "case": "no-reviews",
+      "expected_status": "awaiting_review",
+      "passed": true,
+      "assessment": {
+        "version": "offline-claim-review-v1",
+        "package_sha256": "ad4064b43515a0a056a153b545fe57a3aa5ba96f1ae8b9cc41f211df417104a3",
+        "review_sha256": [],
+        "review_count": 0,
+        "review_basis": "none",
+        "identity_verified": false,
+        "status": "awaiting_review",
+        "metrics": null,
+        "disagreement_count": 0,
+        "adjudicated_count": 0,
+        "review_required": true,
+        "human_semantic_review": "pending",
+        "acceptance": "not-established",
+        "publication_allowed": false
+      }
+    },
+    {
+      "case": "single-review",
+      "expected_status": "awaiting_review",
+      "passed": true,
+      "assessment": {
+        "version": "offline-claim-review-v1",
+        "package_sha256": "ad4064b43515a0a056a153b545fe57a3aa5ba96f1ae8b9cc41f211df417104a3",
+        "review_sha256": [
+          "cdc91f89739b04af54616aea7d546f3c1739b5eee82b4dd80d2eae7db2242bf2"
+        ],
+        "review_count": 1,
+        "review_basis": "simulated",
+        "identity_verified": false,
+        "status": "awaiting_review",
+        "metrics": null,
+        "disagreement_count": 0,
+        "adjudicated_count": 0,
+        "review_required": true,
+        "human_semantic_review": "pending",
+        "acceptance": "not-established",
+        "publication_allowed": false
+      }
+    },
+    {
+      "case": "agreement",
+      "expected_status": "ready_for_quality_review",
+      "passed": true,
+      "assessment": {
+        "version": "offline-claim-review-v1",
+        "package_sha256": "ad4064b43515a0a056a153b545fe57a3aa5ba96f1ae8b9cc41f211df417104a3",
+        "review_sha256": [
+          "cdc91f89739b04af54616aea7d546f3c1739b5eee82b4dd80d2eae7db2242bf2",
+          "3abdcadc6027641fb4c14201c0c40e549f8df68c468e47f40d80f78360356b7a"
+        ],
+        "review_count": 2,
+        "review_basis": "simulated",
+        "identity_verified": false,
+        "status": "ready_for_quality_review",
+        "metrics": {
+          "label_counts": {
+            "supported": 4,
+            "contradicted": 0,
+            "unsupported": 0,
+            "ambiguous": 0,
+            "unverifiable": 0
+          },
+          "source_support": {
+            "numerator": 4,
+            "denominator": 4,
+            "ratio": 1.0
+          },
+          "required_coverage": {
+            "numerator": 4,
+            "denominator": 4,
+            "ratio": 1.0
+          },
+          "declared_evidence_validity": {
+            "numerator": 4,
+            "denominator": 4,
+            "ratio": 1.0
+          }
+        },
+        "disagreement_count": 0,
+        "adjudicated_count": 0,
+        "review_required": true,
+        "human_semantic_review": "pending",
+        "acceptance": "not-established",
+        "publication_allowed": false
+      }
+    },
+    {
+      "case": "disagreement",
+      "expected_status": "needs_adjudication",
+      "passed": true,
+      "assessment": {
+        "version": "offline-claim-review-v1",
+        "package_sha256": "ad4064b43515a0a056a153b545fe57a3aa5ba96f1ae8b9cc41f211df417104a3",
+        "review_sha256": [
+          "cdc91f89739b04af54616aea7d546f3c1739b5eee82b4dd80d2eae7db2242bf2",
+          "7a3f07ab889d7d8db3560546d48b3abdb9a36f06a5eaac697cd1da769f207902"
+        ],
+        "review_count": 2,
+        "review_basis": "simulated",
+        "identity_verified": false,
+        "status": "needs_adjudication",
+        "metrics": null,
+        "disagreement_count": 1,
+        "adjudicated_count": 0,
+        "review_required": true,
+        "human_semantic_review": "pending",
+        "acceptance": "not-established",
+        "publication_allowed": false
+      }
+    },
+    {
+      "case": "adjudicated-unsupported",
+      "expected_status": "blocked",
+      "passed": true,
+      "assessment": {
+        "version": "offline-claim-review-v1",
+        "package_sha256": "ad4064b43515a0a056a153b545fe57a3aa5ba96f1ae8b9cc41f211df417104a3",
+        "review_sha256": [
+          "cdc91f89739b04af54616aea7d546f3c1739b5eee82b4dd80d2eae7db2242bf2",
+          "7a3f07ab889d7d8db3560546d48b3abdb9a36f06a5eaac697cd1da769f207902"
+        ],
+        "review_count": 2,
+        "review_basis": "simulated",
+        "identity_verified": false,
+        "status": "blocked",
+        "metrics": {
+          "label_counts": {
+            "supported": 3,
+            "contradicted": 0,
+            "unsupported": 1,
+            "ambiguous": 0,
+            "unverifiable": 0
+          },
+          "source_support": {
+            "numerator": 3,
+            "denominator": 4,
+            "ratio": 0.75
+          },
+          "required_coverage": {
+            "numerator": 3,
+            "denominator": 4,
+            "ratio": 0.75
+          },
+          "declared_evidence_validity": {
+            "numerator": 4,
+            "denominator": 4,
+            "ratio": 1.0
+          }
+        },
+        "disagreement_count": 1,
+        "adjudicated_count": 1,
+        "review_required": true,
+        "human_semantic_review": "pending",
+        "acceptance": "not-established",
+        "publication_allowed": false,
+        "adjudication_sha256": "0daec16366ee76f25828941a533f081c8fb5bf0de5820bfc68a6b6799625611d"
+      }
+    },
+    {
+      "case": "ambiguous",
+      "expected_status": "needs_review",
+      "passed": true,
+      "assessment": {
+        "version": "offline-claim-review-v1",
+        "package_sha256": "ad4064b43515a0a056a153b545fe57a3aa5ba96f1ae8b9cc41f211df417104a3",
+        "review_sha256": [
+          "3de86ff21d60164455031f92736db45289024592f4840e743be64ec900024d03",
+          "a0ed23c0d21fad342060d5e89db264adbbaa10141e257966d0d83d22e0b9c996"
+        ],
+        "review_count": 2,
+        "review_basis": "simulated",
+        "identity_verified": false,
+        "status": "needs_review",
+        "metrics": {
+          "label_counts": {
+            "supported": 3,
+            "contradicted": 0,
+            "unsupported": 0,
+            "ambiguous": 1,
+            "unverifiable": 0
+          },
+          "source_support": {
+            "numerator": 3,
+            "denominator": 4,
+            "ratio": 0.75
+          },
+          "required_coverage": {
+            "numerator": 3,
+            "denominator": 4,
+            "ratio": 0.75
+          },
+          "declared_evidence_validity": {
+            "numerator": 4,
+            "denominator": 4,
+            "ratio": 1.0
+          }
+        },
+        "disagreement_count": 0,
+        "adjudicated_count": 0,
+        "review_required": true,
+        "human_semantic_review": "pending",
+        "acceptance": "not-established",
+        "publication_allowed": false
+      }
+    },
+    {
+      "case": "coverage-gap",
+      "expected_status": "coverage_gap",
+      "passed": true,
+      "assessment": {
+        "version": "offline-claim-review-v1",
+        "package_sha256": "ad4064b43515a0a056a153b545fe57a3aa5ba96f1ae8b9cc41f211df417104a3",
+        "review_sha256": [
+          "80dcb9711abc67435840373a108a83bb1853d5e6a5bcc47310927bc46a5180d5",
+          "2c693e83d520a9272c2324febfdee637d0e705d8d2d177763872b2945ff95245"
+        ],
+        "review_count": 2,
+        "review_basis": "simulated",
+        "identity_verified": false,
+        "status": "coverage_gap",
+        "metrics": {
+          "label_counts": {
+            "supported": 4,
+            "contradicted": 0,
+            "unsupported": 0,
+            "ambiguous": 0,
+            "unverifiable": 0
+          },
+          "source_support": {
+            "numerator": 4,
+            "denominator": 4,
+            "ratio": 1.0
+          },
+          "required_coverage": {
+            "numerator": 3,
+            "denominator": 4,
+            "ratio": 0.75
+          },
+          "declared_evidence_validity": {
+            "numerator": 4,
+            "denominator": 4,
+            "ratio": 1.0
+          }
+        },
+        "disagreement_count": 0,
+        "adjudicated_count": 0,
+        "review_required": true,
+        "human_semantic_review": "pending",
+        "acceptance": "not-established",
+        "publication_allowed": false
+      }
+    },
+    {
+      "case": "stale-review",
+      "expected_code": "REVIEW_CONTENT_CHANGED",
+      "actual_code": "REVIEW_CONTENT_CHANGED",
+      "passed": true
+    }
+  ],
+  "cloud_calls": false,
+  "business_data_used": false,
+  "human_semantic_review": "pending",
+  "model_quality": "not-evaluated",
+  "acceptance": "not-established",
+  "publication_allowed": false
+}

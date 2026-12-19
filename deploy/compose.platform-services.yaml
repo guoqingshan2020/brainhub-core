@@ -1,0 +1,77 @@
+﻿# Overlay with compose.yaml, not with compose.local-services.yaml.
+# Before enabling S3: run scripts/check_platform_storage_config.py --check-secret-files.
+# Local inference/scanner sidecars share API's network namespace: no public model/scanner ports.
+services:
+  api:
+    environment:
+      BRAINHUB_AV_MODE: required
+      BRAINHUB_CLAMD_HOST: 127.0.0.1
+      BRAINHUB_CLAMD_PORT: '3310'
+      BRAINHUB_LOCAL_MODEL_URL: http://127.0.0.1:11434
+      BRAINHUB_LOCAL_MODEL: ${BRAINHUB_LOCAL_MODEL:?Select an approved local generation model}
+      BRAINHUB_EMBEDDING_MODEL: ${BRAINHUB_EMBEDDING_MODEL:?Select an approved local embedding model}
+      BRAINHUB_DISTILLATION_BACKEND: local-ollama
+      BRAINHUB_STORAGE_BACKEND: ${BRAINHUB_STORAGE_BACKEND:-local}
+      BRAINHUB_S3_ENDPOINT: http://minio:9000
+      BRAINHUB_S3_BUCKET: ${BRAINHUB_S3_BUCKET:-brainhub-private}
+      BRAINHUB_S3_ACCESS_KEY_FILE: /run/secrets/minio_app_user
+      BRAINHUB_S3_SECRET_KEY_FILE: /run/secrets/minio_app_password
+    secrets: [minio_app_user,minio_app_password]
+  worker:
+    network_mode: service:api
+    environment:
+      BRAINHUB_AV_MODE: required
+      BRAINHUB_DISTILLATION_BACKEND: local-ollama
+      BRAINHUB_LOCAL_MODEL_URL: http://127.0.0.1:11434
+      BRAINHUB_LOCAL_MODEL: ${BRAINHUB_LOCAL_MODEL:?Select an approved local generation model}
+      BRAINHUB_STORAGE_BACKEND: ${BRAINHUB_STORAGE_BACKEND:-local}
+      BRAINHUB_S3_ENDPOINT: http://minio:9000
+      BRAINHUB_S3_BUCKET: ${BRAINHUB_S3_BUCKET:-brainhub-private}
+      BRAINHUB_S3_ACCESS_KEY_FILE: /run/secrets/minio_app_user
+      BRAINHUB_S3_SECRET_KEY_FILE: /run/secrets/minio_app_password
+    secrets: [minio_app_user,minio_app_password]
+    depends_on:
+      api:
+        condition: service_started
+  minio:
+    profiles: [local-services]
+    image: ${BRAINHUB_MINIO_IMAGE:?Supply approved digest}
+    command: [server,/data,--console-address,':9001']
+    environment:
+      MINIO_ROOT_USER_FILE: /run/secrets/minio_user
+      MINIO_ROOT_PASSWORD_FILE: /run/secrets/minio_password
+    secrets: [minio_user,minio_password]
+    volumes: [minio_data:/data]
+  clamav:
+    profiles: [local-services]
+    image: ${BRAINHUB_CLAMAV_IMAGE:?Supply approved digest}
+    network_mode: service:api
+    volumes: [clamav_signatures:/var/lib/clamav]
+    depends_on:
+      api:
+        condition: service_started
+  ollama:
+    profiles: [local-services]
+    image: ${BRAINHUB_OLLAMA_IMAGE:?Supply approved digest}
+    network_mode: service:api
+    environment:
+      OLLAMA_HOST: '127.0.0.1:11434'
+      OLLAMA_NO_CLOUD: '1'
+    volumes: [ollama_models:/root/.ollama]
+    depends_on:
+      api:
+        condition: service_started
+secrets:
+  # Provision a bucket-scoped identity separately; never mount root keys into API/Worker.
+  minio_app_user:
+    file: ../.local/services/minio_app_user
+  minio_app_password:
+    file: ../.local/services/minio_app_password
+  minio_user:
+    file: ../.local/services/minio_user
+  minio_password:
+    file: ../.local/services/minio_password
+volumes:
+  minio_data:
+  clamav_signatures:
+  ollama_models:

@@ -1,0 +1,98 @@
+{
+  "suite": "controlled-claim-offline-v1",
+  "version": "controlled-claim-constraints-v1",
+  "date": "2026-12-09",
+  "scope": "hand-authored-offline-development-examples",
+  "rules_sha256": "97ac09390bac1b1d533651eae5718da2ea220876bf05576acbddca3effa0672f",
+  "examples_sha256": "aff289954ccab5b83685462362b2e23c4811ff9ec092d879910644c27ea317bd",
+  "passed": true,
+  "cases": [
+    {
+      "case": "past-equivalent",
+      "expected": "supported_constraints_match",
+      "actual": "supported_constraints_match",
+      "passed": true,
+      "codes": []
+    },
+    {
+      "case": "condition-equivalent",
+      "expected": "supported_constraints_match",
+      "actual": "supported_constraints_match",
+      "passed": true,
+      "codes": []
+    },
+    {
+      "case": "order-equivalent",
+      "expected": "supported_constraints_match",
+      "actual": "supported_constraints_match",
+      "passed": true,
+      "codes": []
+    },
+    {
+      "case": "uncertainty-equivalent",
+      "expected": "supported_constraints_match",
+      "actual": "supported_constraints_match",
+      "passed": true,
+      "codes": []
+    },
+    {
+      "case": "past-to-policy",
+      "expected": "needs_review",
+      "actual": "needs_review",
+      "passed": true,
+      "codes": [
+        "BODY_CONSTRUCTION_UNSUPPORTED"
+      ]
+    },
+    {
+      "case": "necessary-to-sufficient",
+      "expected": "needs_review",
+      "actual": "needs_review",
+      "passed": true,
+      "codes": [
+        "BODY_CONSTRUCTION_UNSUPPORTED"
+      ]
+    },
+    {
+      "case": "order-reversed",
+      "expected": "rejected",
+      "actual": "rejected",
+      "passed": true,
+      "codes": [
+        "CONSTRAINT_SLOT_CHANGED"
+      ]
+    },
+    {
+      "case": "number-added",
+      "expected": "rejected",
+      "actual": "rejected",
+      "passed": true,
+      "codes": [
+        "CONSTRAINT_SLOT_CHANGED"
+      ]
+    },
+    {
+      "case": "unsupported-advice",
+      "expected": "needs_review",
+      "actual": "needs_review",
+      "passed": true,
+      "codes": [
+        "BODY_CONSTRUCTION_UNSUPPORTED"
+      ]
+    },
+    {
+      "case": "verbatim",
+      "expected": "rejected",
+      "actual": "rejected",
+      "passed": true,
+      "codes": [
+        "NONVERBATIM_REQUIRED"
+      ]
+    }
+  ],
+  "cloud_calls": false,
+  "business_data_used": false,
+  "model_quality": "not-evaluated",
+  "human_semantic_review": "pending",
+  "production_acceptance": "not-established"
+}

@@ -1,23 +1,82 @@
-# 从仓库根运行 docker compose -f deploy/compose.yaml up --build
-# 镜像构建会访问镜像/包源；不会上传 Vault。默认只读挂载。
 services:
-  api:
+  # Local disposable PostgreSQL only. Platform migration and API are explicit profiles.
+  postgres:
+    image: ${BRAINHUB_POSTGRES_IMAGE:?Set a locally approved PostgreSQL image digest}
+    platform: ${BRAINHUB_CONTAINER_PLATFORM:-linux/amd64}
+    environment:
+      POSTGRES_DB: ${BRAINHUB_POSTGRES_DB:-brainhub_dev}
+      POSTGRES_USER: ${BRAINHUB_POSTGRES_USER:-brainhub_admin}
+      POSTGRES_PASSWORD: ${BRAINHUB_POSTGRES_PASSWORD:?Set a local password in .env}
+    ports:
+      - "127.0.0.1:${BRAINHUB_POSTGRES_PORT:-55432}:5432"
+    volumes:
+      - brainhub_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  # Explicit migration only. It never runs as part of API startup.
+  migrate:
+    profiles: [migration]
     build:
       context: ..
       dockerfile: deploy/Dockerfile
-    ports:
-      - "127.0.0.1:8000:8000"
+      args:
+        BRAINHUB_PYTHON_BASE_IMAGE: ${BRAINHUB_PYTHON_BASE_IMAGE:?Set a locally approved Python image digest}
     environment:
-      BRAINHUB_VAULT_PATH: /vault
+      BRAINHUB_MIGRATION_DSN: postgresql://${BRAINHUB_POSTGRES_USER}:${BRAINHUB_POSTGRES_PASSWORD}@postgres:5432/${BRAINHUB_POSTGRES_DB}
+    command: ["python", "-m", "brainhub.platform.admin", "migrate", "--confirm"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  # Local deterministic worker; requires a dedicated least-privilege worker DSN.
+  worker:
+    profiles: [worker]
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+      args:
+        BRAINHUB_PYTHON_BASE_IMAGE: ${BRAINHUB_PYTHON_BASE_IMAGE:?Set a locally approved Python image digest}
+    environment:
+      BRAINHUB_WORKER_DSN: ${BRAINHUB_WORKER_DSN:-}
+      BRAINHUB_STORAGE_PATH: /objects
     volumes:
-      - type: bind
-        source: ${BRAINHUB_VAULT_PATH:-../../brainhub-vault}
-        target: /vault
-        read_only: true
+      - brainhub_objects:/objects
     read_only: true
-    tmpfs:
-      - /tmp
-    security_opt:
-      - no-new-privileges:true
-    cap_drop:
-      - ALL
+    tmpfs: [/tmp]
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    command: ["python", "-m", "brainhub.worker", "--interval", "1"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  # Default API remains health-only. Platform API requires two restricted DSNs
+  # and is therefore opt-in through the platform profile.
+  api:
+    profiles: [platform]
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+      args:
+        BRAINHUB_PYTHON_BASE_IMAGE: ${BRAINHUB_PYTHON_BASE_IMAGE:?Set a locally approved Python image digest}
+    ports:
+      - "127.0.0.1:${BRAINHUB_API_PORT:-8000}:8000"
+    environment:
+      BRAINHUB_PLATFORM_DSN: ${BRAINHUB_PLATFORM_DSN:-}
+      BRAINHUB_AUTH_DSN: ${BRAINHUB_AUTH_DSN:-}
+      BRAINHUB_STORAGE_PATH: /objects
+    volumes:
+      - brainhub_objects:/objects
+    read_only: true
+    tmpfs: [/tmp]
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    command: ["python", "-m", "uvicorn", "brainhub.api.app:create_platform_app", "--factory", "--host", "0.0.0.0", "--port", "8000"]
+
+volumes:
+  brainhub_postgres_data:
+  brainhub_objects:

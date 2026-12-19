@@ -3,9 +3,13 @@
 from __future__ import annotations
 
 import importlib.metadata
+import hashlib
 import re
 import zipfile
 from pathlib import Path
+
+from brainhub.parsers.structure import build_structure, pdf_outline
+from brainhub.parsers.layout import markdown_kind, pdf_layout
 
 MAX_FILE = 32 * 1024 * 1024
 MAX_TEXT = 2_000_000
@@ -18,6 +22,8 @@ def parse_document(file: Path) -> dict:
     suffix = file.suffix.lower()
     parts = []
     heading = []
+    pdf_entries, structure_warnings, page_count = None, [], None
+    layout = None
     if suffix in {".md", ".txt"}:
         text = file.read_text(encoding="utf-8-sig")
         offset = 0
@@ -60,7 +66,7 @@ def parse_document(file: Path) -> dict:
                     character_end=block_start + len("".join(block).rstrip()),
                 )
             )
-        version = "markdown-stdlib-v1"
+        version = "markdown-stdlib-v2"
     elif suffix == ".docx":
         with zipfile.ZipFile(file) as archive:
             infos = archive.infolist()
@@ -88,7 +94,7 @@ def parse_document(file: Path) -> dict:
                 elif text.strip():
                     parts.append(dict(text=text.strip(), heading_path=list(heading)))
             elif block.tag == qn("w:tbl"):
-                for row in block.findall(qn("w:tr")):
+                for row_index, row in enumerate(block.findall(qn("w:tr"))):
                     cells = [
                         "".join(t.text or "" for t in cell.iter(qn("w:t")))
                         for cell in row.findall(qn("w:tc"))
@@ -99,32 +105,20 @@ def parse_document(file: Path) -> dict:
                                 text=" | ".join(cells),
                                 heading_path=list(heading),
                                 block_type="table_row",
+                                table_row_index=row_index,
+                                table_cells=cells,
                             )
                         )
-        version = "python-docx-" + importlib.metadata.version("python-docx")
+        version = "python-docx-" + importlib.metadata.version("python-docx") + "+cells-v1"
     elif suffix == ".pdf":
         import pymupdf
 
         with pymupdf.open(file) as document:
             if document.needs_pass or len(document) > MAX_PAGES:
                 raise ValueError("Encrypted PDF or page limit exceeded")
-            count = 0
-            for number, page in enumerate(document, 1):
-                text = page.get_text("text", sort=True)
-                count += len(text)
-                if count > MAX_TEXT:
-                    raise ValueError("Extracted text exceeds limit")
-                for paragraph in re.split(r"\n\s*\n", text):
-                    if paragraph.strip():
-                        parts.append(
-                            dict(
-                                text=paragraph.strip(),
-                                heading_path=[],
-                                page_start=number,
-                                page_end=number,
-                                printed_page="unknown",
-                            )
-                        )
+            pdf_entries, structure_warnings = pdf_outline(document)
+            page_count = len(document)
+            parts, layout = pdf_layout(document, MAX_TEXT)
         version = "pymupdf-" + importlib.metadata.version("PyMuPDF")
     else:
         raise ValueError("Supported formats: Markdown, TXT, DOCX and PDF")
@@ -133,4 +127,23 @@ def parse_document(file: Path) -> dict:
     for i, part in enumerate(parts, 1):
         part["paragraph_start"] = i
         part["paragraph_end"] = i
-    return dict(parser_version=version, paragraphs=parts)
+        if suffix == ".md":
+            part["block_type"] = markdown_kind(part["text"])
+    structure = build_structure(parts, pdf_entries=pdf_entries, warnings=structure_warnings,
+                                page_count=page_count)
+    if layout is not None:
+        version += "+layout-v2"
+        structure["layout"] = layout
+        structure["noise_filtering"] = layout["noise_policy"]
+    if len(parts) > 50000:
+        raise ValueError("Source block limit exceeded")
+    # Immutable snapshot, including excluded noise. Never reconstruct missing
+    # source blocks from chunks or silently truncate the source inventory.
+    structure["source_blocks_version"] = "source-blocks-v1"
+    version += "+blocks-v1"
+    structure["source_blocks"] = [
+        {"id": f"block-{i}", "sha256": hashlib.sha256(p["text"].encode()).hexdigest(),
+         "text": p["text"], "locator": {k: v for k, v in p.items() if k != "text"}}
+        for i, p in enumerate(parts, 1)
+    ]
+    return dict(parser_version=version, paragraphs=parts, structure=structure)

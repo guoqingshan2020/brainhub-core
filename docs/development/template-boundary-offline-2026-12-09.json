@@ -1,0 +1,538 @@
+{
+  "suite": "template-boundary-offline-v1",
+  "date": "2026-12-09",
+  "scope": "authored-development-regressions-not-independent-human-audit",
+  "fingerprints": {
+    "audit": "9663dc6eaf0706dd8a7e1f79212417427626cfe12fe644c49159bc737147bdec",
+    "admission": "6474241b1b9bb5b5c9097a1cc3c8a8a87012fd7bae1bb1c9c0e96e8056206b5d",
+    "renderer": "8c9a7545ff07ca5b29769b317a83f5ec3048b12a843fe95529db90ee9a02502e",
+    "constraints": "97ac09390bac1b1d533651eae5718da2ea220876bf05576acbddca3effa0672f"
+  },
+  "cases_sha256": "436362206783137b997a534ea2fe9a95378934b2f73f2889923d6650ca25079a",
+  "source_cases": [
+    {
+      "case": "simple-past",
+      "expected_eligible": true,
+      "baseline_renderable": true,
+      "assessment": {
+        "version": "template-source-admission-v1",
+        "eligible": true,
+        "status": "eligible_for_template_experiment",
+        "codes": [],
+        "flagged_slots": [],
+        "review_required": true,
+        "semantic_acceptance": "not-established"
+      },
+      "passed": true
+    },
+    {
+      "case": "simple-condition",
+      "expected_eligible": true,
+      "baseline_renderable": true,
+      "assessment": {
+        "version": "template-source-admission-v1",
+        "eligible": true,
+        "status": "eligible_for_template_experiment",
+        "codes": [],
+        "flagged_slots": [],
+        "review_required": true,
+        "semantic_acceptance": "not-established"
+      },
+      "passed": true
+    },
+    {
+      "case": "simple-order",
+      "expected_eligible": true,
+      "baseline_renderable": true,
+      "assessment": {
+        "version": "template-source-admission-v1",
+        "eligible": true,
+        "status": "eligible_for_template_experiment",
+        "codes": [],
+        "flagged_slots": [],
+        "review_required": true,
+        "semantic_acceptance": "not-established"
+      },
+      "passed": true
+    },
+    {
+      "case": "simple-comparison",
+      "expected_eligible": true,
+      "baseline_renderable": true,
+      "assessment": {
+        "version": "template-source-admission-v1",
+        "eligible": true,
+        "status": "eligible_for_template_experiment",
+        "codes": [],
+        "flagged_slots": [],
+        "review_required": true,
+        "semantic_acceptance": "not-established"
+      },
+      "passed": true
+    },
+    {
+      "case": "nested-conjunction",
+      "expected_eligible": false,
+      "baseline_renderable": true,
+      "assessment": {
+        "version": "template-source-admission-v1",
+        "eligible": false,
+        "status": "needs_review",
+        "codes": [
+          "SOURCE_OPAQUE_SLOT_REVIEW_REQUIRED"
+        ],
+        "flagged_slots": [
+          {
+            "role": "condition_a",
+            "start": 2,
+            "end": 11
+          }
+        ],
+        "review_required": true,
+        "semantic_acceptance": "not-established"
+      },
+      "passed": true
+    },
+    {
+      "case": "nested-disjunction",
+      "expected_eligible": false,
+      "baseline_renderable": true,
+      "assessment": {
+        "version": "template-source-admission-v1",
+        "eligible": false,
+        "status": "needs_review",
+        "codes": [
+          "SOURCE_OPAQUE_SLOT_REVIEW_REQUIRED"
+        ],
+        "flagged_slots": [
+          {
+            "role": "condition_a",
+            "start": 2,
+            "end": 11
+          }
+        ],
+        "review_required": true,
+        "semantic_acceptance": "not-established"
+      },
+      "passed": true
+    },
+    {
+      "case": "nested-negation",
+      "expected_eligible": false,
+      "baseline_renderable": true,
+      "assessment": {
+        "version": "template-source-admission-v1",
+        "eligible": false,
+        "status": "needs_review",
+        "codes": [
+          "SOURCE_OPAQUE_SLOT_REVIEW_REQUIRED"
+        ],
+        "flagged_slots": [
+          {
+            "role": "condition_a",
+            "start": 2,
+            "end": 7
+          }
+        ],
+        "review_required": true,
+        "semantic_acceptance": "not-established"
+      },
+      "passed": true
+    },
+    {
+      "case": "action-advice",
+      "expected_eligible": false,
+      "baseline_renderable": true,
+      "assessment": {
+        "version": "template-source-admission-v1",
+        "eligible": false,
+        "status": "needs_review",
+        "codes": [
+          "SOURCE_OPAQUE_SLOT_REVIEW_REQUIRED"
+        ],
+        "flagged_slots": [
+          {
+            "role": "action",
+            "start": 14,
+            "end": 23
+          }
+        ],
+        "review_required": true,
+        "semantic_acceptance": "not-established"
+      },
+      "passed": true
+    },
+    {
+      "case": "action-policy",
+      "expected_eligible": false,
+      "baseline_renderable": true,
+      "assessment": {
+        "version": "template-source-admission-v1",
+        "eligible": false,
+        "status": "needs_review",
+        "codes": [
+          "SOURCE_OPAQUE_SLOT_REVIEW_REQUIRED"
+        ],
+        "flagged_slots": [
+          {
+            "role": "action",
+            "start": 14,
+            "end": 20
+          }
+        ],
+        "review_required": true,
+        "semantic_acceptance": "not-established"
+      },
+      "passed": true
+    },
+    {
+      "case": "nested-quantifier",
+      "expected_eligible": false,
+      "baseline_renderable": true,
+      "assessment": {
+        "version": "template-source-admission-v1",
+        "eligible": false,
+        "status": "needs_review",
+        "codes": [
+          "SOURCE_OPAQUE_SLOT_REVIEW_REQUIRED"
+        ],
+        "flagged_slots": [
+          {
+            "role": "condition_a",
+            "start": 2,
+            "end": 8
+          }
+        ],
+        "review_required": true,
+        "semantic_acceptance": "not-established"
+      },
+      "passed": true
+    },
+    {
+      "case": "hidden-order-key",
+      "expected_eligible": true,
+      "baseline_renderable": true,
+      "assessment": {
+        "version": "template-source-admission-v1",
+        "eligible": true,
+        "status": "eligible_for_template_experiment",
+        "codes": [],
+        "flagged_slots": [],
+        "review_required": true,
+        "semantic_acceptance": "not-established"
+      },
+      "passed": true
+    },
+    {
+      "case": "hidden-negated-object",
+      "expected_eligible": false,
+      "baseline_renderable": true,
+      "assessment": {
+        "version": "template-source-admission-v1",
+        "eligible": false,
+        "status": "needs_review",
+        "codes": [
+          "SOURCE_OPAQUE_SLOT_REVIEW_REQUIRED"
+        ],
+        "flagged_slots": [
+          {
+            "role": "action",
+            "start": 5,
+            "end": 7
+          },
+          {
+            "role": "object",
+            "start": 7,
+            "end": 15
+          }
+        ],
+        "review_required": true,
+        "semantic_acceptance": "not-established"
+      },
+      "passed": true
+    },
+    {
+      "case": "hidden-comparison-left",
+      "expected_eligible": false,
+      "baseline_renderable": true,
+      "assessment": {
+        "version": "template-source-admission-v1",
+        "eligible": false,
+        "status": "needs_review",
+        "codes": [
+          "SOURCE_OPAQUE_SLOT_REVIEW_REQUIRED"
+        ],
+        "flagged_slots": [
+          {
+            "role": "left",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "review_required": true,
+        "semantic_acceptance": "not-established"
+      },
+      "passed": true
+    },
+    {
+      "case": "hidden-comparison-property",
+      "expected_eligible": false,
+      "baseline_renderable": true,
+      "assessment": {
+        "version": "template-source-admission-v1",
+        "eligible": false,
+        "status": "needs_review",
+        "codes": [
+          "SOURCE_OPAQUE_SLOT_REVIEW_REQUIRED"
+        ],
+        "flagged_slots": [
+          {
+            "role": "property",
+            "start": 13,
+            "end": 17
+          }
+        ],
+        "review_required": true,
+        "semantic_acceptance": "not-established"
+      },
+      "passed": true
+    },
+    {
+      "case": "unknown-sufficient",
+      "expected_eligible": false,
+      "baseline_renderable": false,
+      "assessment": {
+        "version": "template-source-admission-v1",
+        "eligible": false,
+        "status": "needs_review",
+        "codes": [
+          "SOURCE_CONSTRUCTION_UNSUPPORTED"
+        ],
+        "flagged_slots": [],
+        "review_required": true,
+        "semantic_acceptance": "not-established"
+      },
+      "passed": true
+    },
+    {
+      "case": "unknown-exception",
+      "expected_eligible": false,
+      "baseline_renderable": false,
+      "assessment": {
+        "version": "template-source-admission-v1",
+        "eligible": false,
+        "status": "needs_review",
+        "codes": [
+          "SOURCE_CONSTRUCTION_UNSUPPORTED"
+        ],
+        "flagged_slots": [],
+        "review_required": true,
+        "semantic_acceptance": "not-established"
+      },
+      "passed": true
+    },
+    {
+      "case": "unknown-multisentence",
+      "expected_eligible": false,
+      "baseline_renderable": false,
+      "assessment": {
+        "version": "template-source-admission-v1",
+        "eligible": false,
+        "status": "needs_review",
+        "codes": [
+          "SOURCE_CONSTRUCTION_UNSUPPORTED"
+        ],
+        "flagged_slots": [],
+        "review_required": true,
+        "semantic_acceptance": "not-established"
+      },
+      "passed": true
+    },
+    {
+      "case": "conservative-compound",
+      "expected_eligible": false,
+      "baseline_renderable": true,
+      "assessment": {
+        "version": "template-source-admission-v1",
+        "eligible": false,
+        "status": "needs_review",
+        "codes": [
+          "SOURCE_OPAQUE_SLOT_REVIEW_REQUIRED"
+        ],
+        "flagged_slots": [
+          {
+            "role": "object",
+            "start": 7,
+            "end": 14
+          }
+        ],
+        "review_required": true,
+        "semantic_acceptance": "not-established"
+      },
+      "passed": true
+    }
+  ],
+  "mutation_cases": [
+    {
+      "case": "past-to-prohibition",
+      "expected_match": false,
+      "actual_match": false,
+      "status": "needs_review",
+      "codes": [
+        "BODY_CONSTRUCTION_UNSUPPORTED"
+      ],
+      "passed": true
+    },
+    {
+      "case": "past-to-negated-test",
+      "expected_match": false,
+      "actual_match": false,
+      "status": "rejected",
+      "codes": [
+        "CONSTRAINT_SLOT_CHANGED"
+      ],
+      "passed": true
+    },
+    {
+      "case": "necessary-to-sufficient",
+      "expected_match": false,
+      "actual_match": false,
+      "status": "needs_review",
+      "codes": [
+        "BODY_CONSTRUCTION_UNSUPPORTED"
+      ],
+      "passed": true
+    },
+    {
+      "case": "condition-removed",
+      "expected_match": false,
+      "actual_match": false,
+      "status": "needs_review",
+      "codes": [
+        "BODY_CONSTRUCTION_UNSUPPORTED"
+      ],
+      "passed": true
+    },
+    {
+      "case": "condition-or",
+      "expected_match": false,
+      "actual_match": false,
+      "status": "needs_review",
+      "codes": [
+        "BODY_CONSTRUCTION_UNSUPPORTED"
+      ],
+      "passed": true
+    },
+    {
+      "case": "direction-added",
+      "expected_match": false,
+      "actual_match": false,
+      "status": "rejected",
+      "codes": [
+        "CONSTRAINT_SLOT_CHANGED"
+      ],
+      "passed": true
+    },
+    {
+      "case": "order-reversed",
+      "expected_match": false,
+      "actual_match": false,
+      "status": "rejected",
+      "codes": [
+        "CONSTRAINT_SLOT_CHANGED"
+      ],
+      "passed": true
+    },
+    {
+      "case": "group-scope-removed",
+      "expected_match": false,
+      "actual_match": false,
+      "status": "needs_review",
+      "codes": [
+        "BODY_CONSTRUCTION_UNSUPPORTED"
+      ],
+      "passed": true
+    },
+    {
+      "case": "comparison-certainty",
+      "expected_match": false,
+      "actual_match": false,
+      "status": "needs_review",
+      "codes": [
+        "BODY_CONSTRUCTION_UNSUPPORTED"
+      ],
+      "passed": true
+    },
+    {
+      "case": "comparison-number",
+      "expected_match": false,
+      "actual_match": false,
+      "status": "rejected",
+      "codes": [
+        "CONSTRAINT_SLOT_CHANGED"
+      ],
+      "passed": true
+    },
+    {
+      "case": "comparison-reversed",
+      "expected_match": false,
+      "actual_match": false,
+      "status": "rejected",
+      "codes": [
+        "CONSTRAINT_SLOT_CHANGED"
+      ],
+      "passed": true
+    },
+    {
+      "case": "advice-added",
+      "expected_match": false,
+      "actual_match": false,
+      "status": "needs_review",
+      "codes": [
+        "BODY_CONSTRUCTION_UNSUPPORTED"
+      ],
+      "passed": true
+    },
+    {
+      "case": "past-control",
+      "expected_match": true,
+      "actual_match": true,
+      "status": "supported_constraints_match",
+      "codes": [],
+      "passed": true
+    },
+    {
+      "case": "condition-control",
+      "expected_match": true,
+      "actual_match": true,
+      "status": "supported_constraints_match",
+      "codes": [],
+      "passed": true
+    },
+    {
+      "case": "order-control",
+      "expected_match": true,
+      "actual_match": true,
+      "status": "supported_constraints_match",
+      "codes": [],
+      "passed": true
+    },
+    {
+      "case": "comparison-control",
+      "expected_match": true,
+      "actual_match": true,
+      "status": "supported_constraints_match",
+      "codes": [],
+      "passed": true
+    }
+  ],
+  "source_cases_count": 18,
+  "mutation_cases_count": 16,
+  "newly_quarantined": 10,
+  "passed": true,
+  "cloud_calls": false,
+  "business_data_used": false,
+  "model_quality": "not-evaluated",
+  "human_semantic_review": "pending",
+  "production_acceptance": "not-established"
+}

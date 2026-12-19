@@ -1,0 +1,35 @@
+{
+  "suite": "cloud-template-plan-v1",
+  "date": "2026-12-09",
+  "scope": "synthetic-development-not-independent-holdout",
+  "region": "beijing",
+  "model": "qwen-plus",
+  "case_ids": [
+    "cork",
+    "thread",
+    "shell"
+  ],
+  "cases_sha256": "f10ef53931fba8634342da64e08731f44c2b30c1406ce1d7f4602568907996b9",
+  "payload_sha256": [
+    "f2a8b7948e75ef1ce735c010c720216a891aed88368edeb1bc028a2f558f0802",
+    "09327783ad7e5fbd54fa5114d49063fdf187af49e7a896c91c58ecbcf69e2796",
+    "114b4c4223574213188c14106a08d1e3e2f83860cd51bab7962c249010364900"
+  ],
+  "fingerprints": {
+    "runner": "b3eef30cf978890c7fd14d857e04811911a12fa55318717f0cbcbdd48d89ecb1",
+    "renderer": "8c9a7545ff07ca5b29769b317a83f5ec3048b12a843fe95529db90ee9a02502e",
+    "constraints": "97ac09390bac1b1d533651eae5718da2ea220876bf05576acbddca3effa0672f",
+    "transport": "59d1073bfeb835595abb2bff56f3d75de703eb4041c7a61111d445f090af3431",
+    "card_schema": "c49f036080e3dbbb69a336d49007d9a65ddaee04f3853527c6b06a61247f0f86"
+  },
+  "max_requests": 3,
+  "max_output_tokens_per_request": 1536,
+  "no_retry": true,
+  "no_fallback": true,
+  "business_data_used": false,
+  "generation_method": "source-bound-templates-v1",
+  "model_role": "template-selection-only",
+  "acceptance": "not-established",
+  "automatic_gate": "exact source coverage, allowed templates, local constraint match",
+  "human_semantic_review": "pending"
+}

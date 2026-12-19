@@ -1,0 +1,24 @@
+# Standalone BrainHub scanner only. Supply an approved pinned image locally.
+# Does not start or alter API, PostgreSQL, other projects, or Ollama.
+services:
+  clamav:
+    image: ${BRAINHUB_CLAMAV_IMAGE:?An approved image pinned by sha256 is required}
+    ports:
+      - "127.0.0.1:13310:3310"
+    volumes:
+      - clamav_signatures:/var/lib/clamav
+    restart: unless-stopped
+    stop_grace_period: 60s
+    mem_limit: 2g
+    cpus: 2
+    pids_limit: 256
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "clamdcheck.sh"]
+      interval: 30s
+      timeout: 10s
+      retries: 10
+      start_period: 180s
+volumes:
+  clamav_signatures:
